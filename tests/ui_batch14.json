@@ -1,7 +1,0 @@
-[
-  ["open", "http://127.0.0.1:8100/?r=10#/c/f720182c46bf"],
-  ["wait", "3000"],
-  ["eval", "(function(){var src=document.querySelectorAll('.react-flow__handle-right')[0];var tgt=document.querySelectorAll('.react-flow__handle-left')[1];if(!src||!tgt)return 'NO_HANDLE';var sr=src.getBoundingClientRect(),tr=tgt.getBoundingClientRect();var sx=sr.x+sr.width/2,sy=sr.y+sr.height/2,tx=tr.x+tr.width/2,ty=tr.y+tr.height/2;function ev(type,x,y,el,buttons){var e=new PointerEvent(type,{bubbles:true,cancelable:true,composed:true,clientX:x,clientY:y,pointerId:1,pointerType:'mouse',isPrimary:true,buttons:buttons,button:0});el.dispatchEvent(e);}ev('pointerdown',sx,sy,src,1);ev('pointermove',sx-40,sy+5,document,1);ev('pointermove',(sx+tx)/2,(sy+ty)/2,document,1);ev('pointermove',tx,ty,document,1);ev('pointerup',tx,ty,tgt,0);return 'dispatched from '+Math.round(sx)+','+Math.round(sy)+' to '+Math.round(tx)+','+Math.round(ty)})()"],
-  ["wait", "2500"],
-  ["eval", "JSON.stringify({edgesInDom:document.querySelectorAll('.react-flow__edge').length})"]
-]
