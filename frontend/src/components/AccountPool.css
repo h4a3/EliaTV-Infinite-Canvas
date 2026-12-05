@@ -1,0 +1,143 @@
+/* ── 账号池面板 ────────────────────────────────────────────────────────
+   样式移植自 freewind/workbuddy2api-panel（MIT License）的 Web 管理面板，
+   结构、栅格、视觉语言**原样保留**，只做两处必要适配：
+
+     ① 作用域：全部选择器收进 .acct-pool 内，避免污染全局（原项目是独立页面）
+     ② 变量映射：原项目用 --bg/--surface/--ink/--accent/--ok/--warn/--bad，
+        这里统一指向本项目的 --c-* —— 于是 light / dark / libtv / oii
+        四套主题自动适配，**不需要改任何颜色值**。
+
+   原项目的「健康色条 + 积分量条 + 状态标签 + 等宽数字」是它的签名元素，
+   已完整搬过来。                                                       */
+
+.acct-pool {
+  /* 变量桥接：本项目主题 → 面板原变量 */
+  --bg: var(--c-app);
+  --surface: var(--c-surface);
+  --surface-2: var(--c-subtle);
+  --raise: var(--c-surface-2);
+  --line: var(--c-border);
+  --line-soft: var(--c-border-2);
+  --ink: var(--c-fg);
+  --ink-2: var(--c-fg-2);
+  --ink-3: var(--c-fg-5);
+  --accent: var(--c-accent);
+  --accent-ink: var(--c-on-accent);
+  --accent-soft: var(--c-info-bg);
+  --ok: var(--c-ok);
+  --ok-soft: rgba(61, 220, 151, .12);
+  --warn: var(--c-warn);
+  --warn-soft: var(--c-warn-bg);
+  --bad: var(--c-danger);
+  --bad-soft: var(--c-danger-bg);
+  --sh: var(--sh-panel, 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .4));
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ── 统计条（观测区）──────────────────────────────────────────────── */
+.acct-pool .stats {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--line); border-radius: 11px; background: var(--surface);
+  overflow: hidden; margin-bottom: 16px; box-shadow: var(--sh);
+}
+@media (max-width: 980px) { .acct-pool .stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .acct-pool .stats { grid-template-columns: repeat(2, 1fr); } }
+.acct-pool .stat { padding: 13px 15px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.acct-pool .stat .v { font: 600 24px/1.15 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.acct-pool .stat .k { color: var(--ink-3); font-size: 11.5px; margin-top: 5px; }
+.acct-pool .stat.good .v { color: var(--ok); }
+.acct-pool .stat.warn .v { color: var(--warn); }
+.acct-pool .stat.bad .v { color: var(--bad); }
+
+/* ── 面板块 ───────────────────────────────────────────────────────── */
+.acct-pool .box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
+  box-shadow: var(--sh); overflow: hidden;
+}
+.acct-pool .box > header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 15px; border-bottom: 1px solid var(--line-soft);
+}
+.acct-pool .box > header h3 { font-size: 13.5px; font-weight: 600; }
+.acct-pool .box > header .hint { font-size: 11.5px; font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+.acct-pool .box > header .grow { flex: 1; }
+.acct-pool .box > header .note { color: var(--ink-3); font-size: 12px; }
+.acct-pool .box .pad { padding: 15px; }
+
+/* ── 账号表（签名元素：健康色条 + 积分量条）───────────────────────── */
+.acct-pool .tbl-wrap { overflow-x: auto; }
+.acct-pool .acc { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+.acct-pool .acc th {
+  text-align: left; font-weight: 500; font-size: 11.5px; color: var(--ink-3);
+  padding: 9px 11px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.acct-pool .acc td { padding: 10px 11px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.acct-pool .acc tr:last-child td { border-bottom: none; }
+.acct-pool .acc tbody tr:hover { background: var(--surface-2); }
+/* 健康色条用真实单元格实现（不是 tr::before 伪元素）——
+   伪元素在表格行内会被浏览器当匿名单元格插入行首，整行右移一列、与表头错位。 */
+.acct-pool .acc .mark { width: 3px; min-width: 3px; padding: 0; }
+.acct-pool .acc .mark i { display: block; width: 3px; height: 100%; min-height: 36px; background: var(--ok); }
+.acct-pool .acc tbody tr.cool .mark i { background: var(--warn); }
+.acct-pool .acc tbody tr.off .mark i { background: var(--bad); }
+/* 操作列用 width:1px + nowrap：列宽恰为内容宽，其余列按内容自适应 */
+.acct-pool .acc .c-acts { width: 1px; white-space: nowrap; }
+.acct-pool .who { min-width: 112px; max-width: 200px; }
+.acct-pool .who .nm { font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-pool .who .id {
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); margin-top: 1px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.acct-pool .realm-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 4px;
+  font: 500 10px/1 var(--sans); color: var(--accent); background: var(--accent-soft);
+  vertical-align: 1px;
+}
+.acct-pool .num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acct-pool .cred { min-width: 84px; }
+.acct-pool .cred .n { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
+.acct-pool .cred .n .of { color: var(--ink-3); font-size: 11px; }
+.acct-pool .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 5px; overflow: hidden; max-width: 88px; }
+.acct-pool .bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transition: width .5s ease; }
+.acct-pool .tag {
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 500; white-space: nowrap;
+}
+.acct-pool .tag.ok { background: var(--ok-soft); color: var(--ok); }
+.acct-pool .tag.warn { background: var(--warn-soft); color: var(--warn); }
+.acct-pool .tag.bad { background: var(--bad-soft); color: var(--bad); }
+.acct-pool .tag.mute { background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--line); }
+.acct-pool .acts { display: flex; gap: 5px; justify-content: flex-end; white-space: nowrap; }
+.acct-pool .acts button { padding: 3.5px 8px; font-size: 12.5px; white-space: nowrap; flex: none; }
+.acct-pool .hint { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
+
+/* ── 面板内控件（scoped，不影响项目其它按钮）──────────────────────── */
+.acct-pool button {
+  font: inherit; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px;
+  cursor: pointer; transition: border-color .12s, background .12s;
+}
+.acct-pool button:hover:not(:disabled) { border-color: var(--accent); }
+.acct-pool button:disabled { opacity: .5; cursor: default; }
+.acct-pool button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 550; }
+.acct-pool button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+.acct-pool button.ghost { background: transparent; }
+.acct-pool button.danger { color: var(--bad); }
+.acct-pool button.danger:hover:not(:disabled) { border-color: var(--bad); }
+.acct-pool button.xs { padding: 3.5px 9px; font-size: 12.5px; border-radius: 6px; }
+.acct-pool input, .acct-pool select {
+  font: inherit; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px;
+}
+.acct-pool input:focus, .acct-pool select:focus { outline: none; border-color: var(--accent); }
+.acct-pool .inline { display: flex; align-items: center; gap: 9px; }
+
+/* ── 空态 ─────────────────────────────────────────────────────────── */
+.acct-pool .empty { padding: 34px 20px; text-align: center; color: var(--ink-3); }
+.acct-pool .empty .big { font-size: 14px; color: var(--ink-2); margin-bottom: 6px; }
+
+/* ── 状态脉冲点 ───────────────────────────────────────────────────── */
+.acct-pool .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
+.acct-pool .pulse.bad { background: var(--bad); }
+.acct-pool .pulse.warn { background: var(--warn); }

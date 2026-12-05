@@ -1,0 +1,59 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Runtime data (SQLite + uploaded/generated files + browser profiles)
+data/
+
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+
+# Agent/internal memory
+.workbuddy/
+
+# Local test logs/artifacts
+tests/_*.log
+tests/_*.txt
+tests/_*.json
+tests/shot-*.png
+
+# Machine-local rollback material produced by maintenance scripts
+tools/backup/
+tools/autorun_backup.txt
+
+# Build artifact of tests/placement_test.cjs
+frontend/.tmp_placement.cjs
+
+# ── 开源前补充（2026-12-05）──
+# 桌面端打包产物与依赖（1.4G，不进仓库）
+desktop/node_modules/
+desktop/release/
+desktop/dist/
+# 本地备份/临时目录
+_backup/
+data_*/
+*.bak
+*.bak_*
+# 打包/测试产物
+*.exe
+*.blockmap
+*.zip
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ── 内部文档（不入开源仓库）──
+# 交接给协作者/AI 的临时文档，以及竞品调研报告
+HANDOFF.md
+AGENT_HANDOFF.md
+BeefTV功能对比与MVP方案.md
+BeefTV本地实跑报告.md
+BeefTV调研报告.md
+
+# 测试截图/产物（体积大且无源码价值）
+tests/_*.png
+tests/_*.jpg
+tools/node_modules/
