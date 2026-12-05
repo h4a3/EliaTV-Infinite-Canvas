@@ -1,0 +1,10 @@
+[
+  ["open", "http://127.0.0.1:8100/?r=3#/c/d60cd6ae9c2a"],
+  ["wait", "3000"],
+  ["eval", "(function(){var b=[].slice.call(document.querySelectorAll('button')).find(function(b){return (b.title||'')==='设置'});if(!b) return 'NO_SET_BTN';b.click();return 'opened'})()"],
+  ["wait", "1200"],
+  ["eval", "JSON.stringify({modalOpen:!!document.querySelector('.fixed.inset-0.z-50'), title:(document.querySelector('.fixed.inset-0.z-50 h2')||{}).textContent, tabs:[].slice.call(document.querySelectorAll('.fixed.inset-0.z-50 button')).map(function(b){return b.textContent.trim()}).filter(function(t){return t&&t.length<12})})"],
+  ["eval", "(function(){var b=[].slice.call(document.querySelectorAll('.fixed.inset-0.z-50 button')).find(function(b){return b.textContent.trim()==='豆包账号'});if(!b) return 'NO_TAB';b.click();return 'tab-switched'})()"],
+  ["wait", "2500"],
+  ["eval", "JSON.stringify({doubaoPane:(document.querySelector('.fixed.inset-0.z-50')||{}).textContent})"]
+]

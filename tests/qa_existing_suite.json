@@ -1,0 +1,365 @@
+[
+ {
+  "file": "verify_side_handles.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 45.2,
+  "tail": [
+   "   从 right 端口拖到空白 → 出现「＋」 ✓ ",
+   "======================================================",
+   "全部通过 ✓"
+  ]
+ },
+ {
+  "file": "verify_sidebar_toolbar.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 41.3,
+  "tail": [
+   "playwright._impl._errors.TimeoutError: Page.input_value: Timeout 30000ms exceeded.",
+   "Call log:",
+   "  - waiting for locator(\"textarea[placeholder^=\\\"开始你的创作\\\"]\")"
+  ]
+ },
+ {
+  "file": "verify_skill_panel.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 43.2,
+  "tail": [
+   "playwright._impl._errors.TimeoutError: Locator.input_value: Timeout 30000ms exceeded.",
+   "Call log:",
+   "  - waiting for locator(\"textarea[placeholder*='开始你的创作']\")"
+  ]
+ },
+ {
+  "file": "verify_snap_grid.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 12.0,
+  "tail": [
+   "  ✗ 多选整体拖动后都还在网格线上 — 最大偏差 11px",
+   "已清理临时画布 eb69d2fe9a77",
+   "结果：存在偏差"
+  ]
+ },
+ {
+  "file": "verify_snap_y.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 11.1,
+  "tail": [
+   "DOM: ref1 底边=510.0  drag 顶边=514.0",
+   "视觉对齐差: 4.00px → ✗",
+   "临时画布已删除"
+  ]
+ },
+ {
+  "file": "verify_snapline_single.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 11.7,
+  "tail": [
+   "  与 ref2 右边缘差: 21.00px  → ✗ 没对齐",
+   "  与 ref1 下边缘差: 242.00px  → ✗ 没对齐",
+   "临时画布已删除"
+  ]
+ },
+ {
+  "file": "verify_speed_all.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 8.7,
+  "tail": [
+   "⑥ 落盘 10 条 / 模型面板能读到 10 个 speed ✓",
+   "已清",
+   "结果: 有失败 ❌"
+  ]
+ },
+ {
+  "file": "verify_style_library.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 15.3,
+  "tail": [
+   "检查: {'handrawImgs': 0, 'brokenImgs': 0, 'hasCommercialBadge': False, 'hasCnName': False, 'hasEnName': False, 'firstImg': None}",
+   "详情: {'hasLicense': False, 'hasSource': False, 'hasCommercial': False}",
+   "临时画布已删除"
+  ]
+ },
+ {
+  "file": "verify_submit_state_persist.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 16.6,
+  "tail": [
+   "   状态 = rejected ✓ rejected",
+   "==============================================",
+   "全部通过 ✓"
+  ]
+ },
+ {
+  "file": "verify_text_edit.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 7.1,
+  "tail": [
+   "    at eval (eval at evaluate (:311:30), <anonymous>:1:56)",
+   "    at UtilityScript.evaluate (<anonymous>:318:18)",
+   "    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  ]
+ },
+ {
+  "file": "verify_text_edit_height.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 18.5,
+  "tail": [
+   "  ✓ 进入编辑后高度 = 210 — {'cardH': 210, 'cardW': 320}",
+   "已清理临时画布 ee0bcdefb9d9",
+   "结果：全部通过"
+  ]
+ },
+ {
+  "file": "verify_text_hover.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 26.7,
+  "tail": [
+   "文本胶囊: [1477.791748046875, 3212.75]  图片胶囊: [1221.791748046875, 3212.75]",
+   "胶囊仍不在视口内，测试场景无法成立",
+   "临时画布已删除"
+  ]
+ },
+ {
+  "file": "verify_text_node_drag.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 6.7,
+  "tail": [
+   "  ✓ 滚轮没有缩放画布 — translate(334px, -19px) scale(0.95) vs translate(334px, -19px) scale(0.95)",
+   "已清理临时画布 f779ed9c6260",
+   "结果：全部通过"
+  ]
+ },
+ {
+  "file": "verify_theme_colors.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 27.2,
+  "tail": [
+   "playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 25000ms exceeded.",
+   "Call log:",
+   "  - waiting for locator(\".canvas-node\")"
+  ]
+ },
+ {
+  "file": "verify_upstream_limit.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 17.2,
+  "tail": [
+   "⑨ 排队超时抛 QueueTimeout，不无限期挂着",
+   "  第二个请求等不到 → QueueTimeout ✓",
+   "结果: 全部通过 ✅"
+  ]
+ },
+ {
+  "file": "verify_upstream_ref.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 36.7,
+  "tail": [
+   "playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.",
+   "Call log:",
+   "  - waiting for locator(\".react-flow__node[data-id='tgt'] .ref-input-ta\")"
+  ]
+ },
+ {
+  "file": "verify_user_reply.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 5.5,
+  "tail": [
+   "等确认的任务: []",
+   "  ① 存在等确认的任务 → ✗ 0 个",
+   "❌ 失败: ① 存在等确认的任务"
+  ]
+ },
+ {
+  "file": "verify_vid_toolbar.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 10.4,
+  "tail": [
+   "  ⑤ 播放按钮仍生效（点后暂停） → ✓",
+   "页面错误: []",
+   "✅ 全部通过"
+  ]
+ },
+ {
+  "file": "verify_video_composer_order.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 5.6,
+  "tail": [
+   "  File \"E:\\EliaTV-Infinite-Canvas\\tests\\verify_video_composer_order.py\", line 145, in click_cap",
+   "    raise AssertionError(f\"找不到胶囊: {title}\")",
+   "AssertionError: 找不到胶囊: 选择视频模型"
+  ]
+ },
+ {
+  "file": "verify_video_composer_rule.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 12.6,
+  "tail": [
+   "有视频节点选中时**不显示**对话框: ✓",
+   "空视频节点选中时**显示**对话框: ✓",
+   "画布: 397d13cf2367"
+  ]
+ },
+ {
+  "file": "verify_video_display_rule.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 8.6,
+  "tail": [
+   "③ 点魔杖叫出输入框 → 底栏胶囊=[] ✗ 模型名文字丢了（用户要求恢复）",
+   "✓ 控制台无报错",
+   "结果: 有失败 ❌"
+  ]
+ },
+ {
+  "file": "verify_video_empty_node.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 8.8,
+  "tail": [
+   "用例4 点魔杖（重新生成）: 功能条=1 输入框=0 ✗",
+   "✓ 控制台无应用级报错",
+   "结果: 有失败 ❌"
+  ]
+ },
+ {
+  "file": "verify_video_gap.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 7.8,
+  "tail": [
+   "    at eval (eval at evaluate (:311:30), <anonymous>:3:18)",
+   "    at UtilityScript.evaluate (<anonymous>:318:18)",
+   "    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  ]
+ },
+ {
+  "file": "verify_video_gen_overlay.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 12.1,
+  "tail": [
+   "  ✓ 失败原因显示在节点上 — 视频节点 1 / 生成失败 / 豆包提示今日额度已用尽 / TaskID: __selftest_overlay__ / 返回编辑提示词",
+   "已清理临时画布 461de0df5212",
+   "结果：有失败项"
+  ]
+ },
+ {
+  "file": "verify_video_node_shape.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 9.3,
+  "tail": [
+   "  ✓ 老节点渲染比例 ≈ 16:9（靠 aspect-ratio 兜底） — w/h=1.778（561×315）",
+   "已清理临时画布 a58e8ee12c27",
+   "结果：全部通过"
+  ]
+ },
+ {
+  "file": "verify_video_pixels.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 8.3,
+  "tail": [
+   "    at eval (eval at evaluate (:311:30), <anonymous>:3:18)",
+   "    at UtilityScript.evaluate (<anonymous>:318:18)",
+   "    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  ]
+ },
+ {
+  "file": "verify_video_prompt_once.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 13.8,
+  "tail": [
+   "  ✓ 没有把同一段拼成两行 — 1",
+   "已清理临时画布 a011b6d86d2f",
+   "结果：全部通过"
+  ]
+ },
+ {
+  "file": "verify_video_ratio.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 29.3,
+  "tail": [
+   "库里的节点: width=320.0 height=320.0 genRatio=1:1 sizedByRatio=None",
+   "✓ 控制台无应用级报错",
+   "结果: 全部通过 ✅"
+  ]
+ },
+ {
+  "file": "verify_video_restore_on_reopen.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 10.9,
+  "tail": [
+   "   没有误显示「生成失败」 ✓ 20261024_215330_a07ee5f2_acc02.mp4 | 1280 × 720 | 00:00 / 00:05 | 等待中",
+   "==============================================",
+   "全部通过 ✓"
+  ]
+ },
+ {
+  "file": "verify_video_save_path.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 0.6,
+  "tail": [
+   "    if r.status_code == 404:",
+   "       ^^^^^^^^^^^^^",
+   "AttributeError: '_Resp' object has no attribute 'status_code'"
+  ]
+ },
+ {
+  "file": "verify_video_size_unify.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 8.0,
+  "tail": [
+   "  ✓ nvnew 落库尺寸 = 580×326 — 580.0×326.0",
+   "已清理临时画布 f4d61acfa2b1",
+   "结果：全部通过"
+  ]
+ },
+ {
+  "file": "verify_visual_audit.py",
+  "status": "FAIL",
+  "rc": 1,
+  "dur": 8.3,
+  "tail": [
+   "    x0 = max(0, min(bb[\"x\"] - 60, vw - 40))",
+   "                                  ~~~^~~~",
+   "TypeError: unsupported operand type(s) for -: 'str' and 'int'"
+  ]
+ },
+ {
+  "file": "verify_zoom_menu.py",
+  "status": "PASS",
+  "rc": 0,
+  "dur": 16.5,
+  "tail": [
+   "  ⑧ 展开状态下再点可收起 → ✓",
+   "页面错误: []",
+   "✅ 全部通过"
+  ]
+ }
+]

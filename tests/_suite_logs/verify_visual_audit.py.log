@@ -1,8 +1,0 @@
-画布: 5bad77335ee5
-Traceback (most recent call last):
-  File "E:\EliaTV-Infinite-Canvas\tests\verify_visual_audit.py", line 110, in <module>
-    shoot("off", 150)
-  File "E:\EliaTV-Infinite-Canvas\tests\verify_visual_audit.py", line 100, in shoot
-    x0 = max(0, min(bb["x"] - 60, vw - 40))
-                                  ~~~^~~~
-TypeError: unsupported operand type(s) for -: 'str' and 'int'

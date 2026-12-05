@@ -1,0 +1,5 @@
+[
+  ["open", "http://127.0.0.1:8100/?r=5#/c/d60cd6ae9c2a"],
+  ["wait", "3000"],
+  ["eval", "JSON.stringify({src:[].slice.call(document.querySelectorAll('.react-flow__handle-right')).map(function(h){var r=h.getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}}), tgt:[].slice.call(document.querySelectorAll('.react-flow__handle-left')).map(function(h){var r=h.getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}}), nodeOrder:[].slice.call(document.querySelectorAll('.canvas-node')).map(function(n){return n.querySelector('.node-header').textContent.trim().slice(0,14)})})"]
+]

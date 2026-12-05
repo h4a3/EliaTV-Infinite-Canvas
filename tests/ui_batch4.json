@@ -1,0 +1,6 @@
+[
+  ["open", "http://127.0.0.1:8100/?r=1#/c/d60cd6ae9c2a"],
+  ["wait", "3500"],
+  ["eval", "JSON.stringify({hash:location.hash, nodes:document.querySelectorAll('.canvas-node').length, contents:[].slice.call(document.querySelectorAll('.canvas-node')).map(function(n){return (n.textContent||'').slice(0,60)})})"],
+  ["eval", "(function(){return fetch('/api/canvases/d60cd6ae9c2a/graph').then(function(r){return r.json()}).then(function(g){return JSON.stringify({dbNodes:g.nodes.length, savedContent:(g.nodes[0]&&g.nodes[0].data.content)||'', viewport:g.viewport})})})()"]
+]

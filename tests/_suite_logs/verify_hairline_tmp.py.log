@@ -1,8 +1,0 @@
-临时画布: a48bb0cc4026
-composer: null
-临时画布已删除
-Traceback (most recent call last):
-  File "E:\EliaTV-Infinite-Canvas\tests\verify_hairline_tmp.py", line 67, in <module>
-    cx0, cy0, cw, ch = comp["rect"]
-                       ~~~~^^^^^^^^
-TypeError: 'NoneType' object is not subscriptable
