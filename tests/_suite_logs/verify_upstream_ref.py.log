@@ -1,0 +1,29 @@
+① 连线后参考图行: 缩略图 1 张, 提示「」
+   上游图片自动变成参考图: ✗ 没有任何反应
+② 缩略图真实加载: [{'w': 507, 'ok': True}] ✓
+③ 双击缩略图 → 上游节点被选中: ✓
+Traceback (most recent call last):
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_upstream_ref.py", line 123, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_upstream_ref.py", line 101, in main
+    pg.click(TGT + " .ref-input-ta")
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 11065, in click
+    self._sync(
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_page.py", line 887, in click
+    return await self._main_frame._click(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 593, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".react-flow__node[data-id='tgt'] .ref-input-ta")
+

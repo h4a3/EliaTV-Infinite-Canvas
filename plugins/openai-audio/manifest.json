@@ -1,0 +1,45 @@
+{
+  "id": "openai-audio",
+  "name": "OpenAI Audio (TTS)",
+  "version": "1.0.0",
+  "description": "OpenAI 兼容的语音合成。走 POST /audio/speech，返回音频二进制。",
+  "capabilities": ["audio"],
+  "baseUrl": "https://api.openai.com/v1",
+  "auth": { "type": "bearer", "field": "apiKey" },
+  "parameters": [
+    { "name": "model", "type": "string", "required": true, "mapping": "model", "description": "TTS 模型 ID。" },
+    { "name": "prompt", "type": "string", "required": true, "mapping": "input", "description": "要朗读的文本。" },
+    { "name": "voice", "type": "string", "required": false, "mapping": "voice", "description": "音色。" },
+    { "name": "responseFormat", "type": "string", "required": false, "mapping": "response_format", "description": "mp3 / wav / opus / aac / flac / pcm。" },
+    { "name": "speed", "type": "number", "required": false, "mapping": "speed", "description": "语速 0.25–4.0。" },
+    { "name": "instructions", "type": "string", "required": false, "mapping": "instructions", "description": "语气/风格指令（部分模型支持）。" },
+    { "name": "providerOptions", "type": "object", "required": false, "mapping": "providerOptions", "description": "厂商扩展字段。" }
+  ],
+  "validations": [
+    {
+      "assert": { "$gt": [{ "$len": { "$trim": { "$ref": "request.prompt" } } }, 0] },
+      "message": "要朗读的文本不能为空"
+    }
+  ],
+  "create": {
+    "method": "POST",
+    "path": "/audio/speech",
+    "contentType": "application/json",
+    "body": {
+      "model": { "$ref": "request.model" },
+      "input": { "$ref": "request.prompt" },
+      "voice": { "$coalesce": [{ "$ref": "request.voice" }, "alloy"] },
+      "response_format": { "$coalesce": [{ "$ref": "request.responseFormat" }, "mp3"] },
+      "speed": { "$omitEmpty": { "$ref": "request.speed" } },
+      "instructions": { "$omitEmpty": { "$ref": "request.instructions" } }
+    }
+  },
+  "response": {
+    "binaryPayload": true,
+    "resultKind": "audio",
+    "mimeType": "audio/mpeg",
+    "status": "succeeded",
+    "errorPaths": ["error.code"],
+    "messagePaths": ["error.message"]
+  }
+}

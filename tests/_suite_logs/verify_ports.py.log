@@ -1,0 +1,8 @@
+① 默认(远离画布): [] | 加号数 0
+   节点a卡片: [390, 358, 255, 179] | 输出列: None | 感应区: None
+临时画布已删除
+Traceback (most recent call last):
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_ports.py", line 83, in <module>
+    hover_x = pb[0] + pb[2] / 2
+              ~~^^^
+TypeError: 'NoneType' object is not subscriptable

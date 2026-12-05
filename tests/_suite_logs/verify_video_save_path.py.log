@@ -1,0 +1,20 @@
+  ✓ 找到可用的 hub 产物做素材 — E:\doudoudoubao\output\20260830_144040_4fad2fd6_acc02.mp4
+Traceback (most recent call last):
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_video_save_path.py", line 120, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_video_save_path.py", line 90, in main
+    asyncio.run(task_poller._poll_doubao(dict(row)))
+  File "C:\Users\h4a3\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\h4a3\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\h4a3\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\backend\task_poller.py", line 136, in _poll_doubao
+    if r.status_code == 404:
+       ^^^^^^^^^^^^^
+AttributeError: '_Resp' object has no attribute 'status_code'

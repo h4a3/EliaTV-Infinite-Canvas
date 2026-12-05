@@ -1,0 +1,44 @@
+临时画布 efd8dfe9e22f
+
+=== 打开 AI 对话栏 ===
+
+=== 1/2. 模型选择（文字按钮）===
+  ✗ 输入框存在
+  ✓ 模型选择按钮存在
+  ✓ 按钮文字是「模型选择」而不是「全能创作」 — 模型选择
+  ✓ 模型面板已弹出
+  ✓ 模型面板整块在视口内 — {'l': 953, 't': 32, 'r': 1287, 'bm': 632, 'w': 1440, 'h': 900}
+  ✓ 选完模型后按钮显示模型名 — picked=agnes-2.5-pro-alpha -> agnes-2.5-pro-alpha
+
+=== 3/4. 选择 Skill（Sparkles 按钮）===
+  ✓ Skill 按钮存在（title=选择 Skill）
+  ✗ 面板标题是「选择 Skill」 — Skill
+  ✓ Skill 面板整块在视口内 — {'l': 972, 't': 253, 'r': 1432, 'bm': 659, 'w': 1440, 'h': 900}
+  ✓ 面板含「创作入口」分区
+已清理临时画布 efd8dfe9e22f
+Traceback (most recent call last):
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_sidebar_toolbar.py", line 150, in <module>
+    main()
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_sidebar_toolbar.py", line 116, in main
+    val = pg.input_value('textarea[placeholder^="开始你的创作"]')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 12333, in input_value
+    self._sync(
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_page.py", line 1079, in input_value
+    return await self._main_frame.input_value(**params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 822, in input_value
+    return await self._channel.send(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.input_value: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("textarea[placeholder^=\"开始你的创作\"]")
+
