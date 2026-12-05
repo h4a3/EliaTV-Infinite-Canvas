@@ -1,0 +1,37 @@
+# ============================================================================
+# AI 无限画布工作台 —— Python 依赖
+#
+# 安装：
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements.txt      (Windows)
+#   .venv/bin/python -m pip install -r requirements.txt          (macOS/Linux)
+#
+# ⚠️ 版本写的是**下限**而不是锁定版本 —— 方便不同机器的 Python 版本各自解析，
+#    避免某台机器上找不到某个精确版本导致装不上。
+# ── Web 服务 ──
+# ============================================================================
+fastapi>=0.110
+uvicorn>=0.27
+# 表单/文件上传
+python-multipart>=0.0.9
+pydantic>=2.0
+# 上游 HTTP 调用（含限流层）
+httpx>=0.27
+
+# ── 图像处理 ──
+# 参考图转 PNG、压缩、缩略图
+pillow>=10.0
+
+# ── 豆包逆向库（backend/vendor/doubao2api，随仓库内置）──
+aiohttp>=3.9
+python-dotenv>=1.0
+# 下面两个**可选**：只在「验证码 / 风控降级到真实浏览器」时才用到。
+# 不装也能正常跑常规生图生视频。需要时手动装：
+#   pip install playwright playwright-stealth && playwright install chromium
+# playwright>=1.40
+# ── 从本机豆包客户端/浏览器导入账号（仅 Windows）──
+# playwright-stealth>=2.0
+# DPAPI 解 cookie 主密钥 + AES-GCM 解 cookie 值。
+# 不装也不影响扫码登录，只是「一键导入本机账号」用不了。
+pywin32>=306; sys_platform == "win32"
+pycryptodome>=3.19; sys_platform == "win32"

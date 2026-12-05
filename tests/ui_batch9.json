@@ -1,0 +1,5 @@
+[
+  ["open", "http://127.0.0.1:8100/?r=6#/c/d60cd6ae9c2a"],
+  ["wait", "3000"],
+  ["eval", "JSON.stringify([].slice.call(document.querySelectorAll('.react-flow__node')).map(function(n){return {t:n.style.transform, w:Math.round(n.getBoundingClientRect().width), h:Math.round(n.getBoundingClientRect().height), x:Math.round(n.getBoundingClientRect().x), y:Math.round(n.getBoundingClientRect().y)}}))"]
+]

@@ -1,0 +1,8 @@
+[
+  ["open", "http://127.0.0.1:8100/"],
+  ["wait", "2500"],
+  ["eval", "(function(){var inp=[].slice.call(document.querySelectorAll('input')).find(function(i){return (i.placeholder||'').indexOf('新画布名称')>=0});if(!inp) return 'NO_INPUT';var s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;s.call(inp,'UI实测画布');inp.dispatchEvent(new Event('input',{bubbles:true}));return 'typed:'+inp.value})()"],
+  ["eval", "(function(){var b=[].slice.call(document.querySelectorAll('button')).find(function(b){return b.textContent.indexOf('新建画布')>=0});if(!b) return 'NO_BTN';b.click();return 'clicked'})()"],
+  ["wait", "2500"],
+  ["eval", "JSON.stringify({hash:location.hash, nodes:document.querySelectorAll('.canvas-node').length, leftBtns:[].slice.call(document.querySelectorAll('button')).map(function(b){return b.title||''}).filter(Boolean)})"]
+]

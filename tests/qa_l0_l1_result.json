@@ -1,0 +1,350 @@
+[
+ {
+  "id": "L0-01",
+  "desc": "openapi 可生成且 paths≥60",
+  "ok": true,
+  "note": "paths=61"
+ },
+ {
+  "id": "L0-04",
+  "desc": "DB 关键列齐全",
+  "ok": true,
+  "note": "齐全"
+ },
+ {
+  "id": "L0-07a",
+  "desc": "GET /api/health",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L0-07b",
+  "desc": "GET /api/health/selfcheck 有 items",
+  "ok": true,
+  "note": "{'ok': True, 'summary': {'fail': 0, 'warn': 1, 'ok': 5}, 'it"
+ },
+ {
+  "id": "L0-07c",
+  "desc": "GET /api/workflow/status 字段齐",
+  "ok": true,
+  "note": "['workbench', 'doubao', 'deepseek']"
+ },
+ {
+  "id": "L0-08",
+  "desc": "GET /api/version 有值",
+  "ok": true,
+  "note": "{'version': '1792854738'}"
+ },
+ {
+  "id": "L0-09a",
+  "desc": "首页 200",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L0-10a",
+  "desc": "不存在的画布 404",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L0-10b",
+  "desc": "不存在的任务 404",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L0-10c",
+  "desc": "不存在的文件 raw 404",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-A1",
+  "desc": "新建画布返回 id 且 DB 有行",
+  "ok": true,
+  "note": "{'id': '46b793d6e5d0', 'name': '_qa_A', 'viewport'"
+ },
+ {
+  "id": "L1-A2",
+  "desc": "空名称应被拒绝/给默认名",
+  "ok": true,
+  "note": "给的名字='未命名画布'（空则说明建出了无名画布）"
+ },
+ {
+  "id": "L1-A3",
+  "desc": "200 字名称不截断不乱码",
+  "ok": true,
+  "note": "落库长度=200"
+ },
+ {
+  "id": "L1-A4",
+  "desc": "列表含刚建的画布",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-A5",
+  "desc": "改名生效",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-A6",
+  "desc": "改名不存在 404",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-A7",
+  "desc": "空画布 graph 返回空数组",
+  "ok": true,
+  "note": "{'nodes': [], 'edges': [], 'viewport': {'x': 0, 'y': 0, 'zoo"
+ },
+ {
+  "id": "L1-A8",
+  "desc": "CAS 正确 revision → 200 且 revision+1",
+  "ok": true,
+  "note": "0→1"
+ },
+ {
+  "id": "L1-A9",
+  "desc": "旧 revision → 409 且带 serverRevision",
+  "ok": true,
+  "note": "HTTP 409 {'detail': {'error': '画布已被其他页面更新', 'serverRevision': 1, 'yourRevision': 0}}"
+ },
+ {
+  "id": "L1-B1",
+  "desc": "增量删除 deletedNodeIds 生效",
+  "ok": true,
+  "note": "HTTP 200 剩余=['k1']"
+ },
+ {
+  "id": "L1-B2",
+  "desc": "共享文件被另一节点引用时不隐藏",
+  "ok": true,
+  "note": "deleted_at=None"
+ },
+ {
+  "id": "L1-B3",
+  "desc": "独占文件随节点删除而隐藏",
+  "ok": true,
+  "note": "deleted_at=2026-10-24T23:13:16"
+ },
+ {
+  "id": "L1-B4",
+  "desc": "preset-* 永不隐藏",
+  "ok": true,
+  "note": "preset-frame-start deleted_at=None"
+ },
+ {
+  "id": "L1-B5",
+  "desc": "单节点删除幂等 + 返回 file_hidden",
+  "ok": true,
+  "note": "200/200"
+ },
+ {
+  "id": "L1-B6",
+  "desc": "删不存在的节点不 500",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-B7",
+  "desc": "meta 往返一致",
+  "ok": true,
+  "note": "{'ports': [{'side': 'left'}], 'scriptRows': [{'n': 1}], 'genScriptPrompt': 'p'}"
+ },
+ {
+  "id": "L1-B8",
+  "desc": "parentId/colorKey 往返 + 子节点坐标不变",
+  "ok": true,
+  "note": "{'id': 'c1', 'type': 'image', 'position': {'x': 30.0, 'y': 30.0}, 'parentId': 'g1', 'data': {'title'"
+ },
+ {
+  "id": "L1-C1",
+  "desc": "上传 png 落盘",
+  "ok": true,
+  "note": "size=67"
+ },
+ {
+  "id": "L1-C2",
+  "desc": "非法扩展名被拒且不落盘",
+  "ok": true,
+  "note": "HTTP 400"
+ },
+ {
+  "id": "L1-C3a",
+  "desc": "kind=video 过滤",
+  "ok": true,
+  "note": "54 条"
+ },
+ {
+  "id": "L1-C3b",
+  "desc": "include_deleted 含软删",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-C4",
+  "desc": "raw 长度与 DB size 一致",
+  "ok": true,
+  "note": "67 vs db 67"
+ },
+ {
+  "id": "L1-C5",
+  "desc": "DELETE 文件是硬删还是软删（必须二选一自洽）",
+  "ok": true,
+  "note": "硬删=True 软删=False raw=404 行=None 文件在=False"
+ },
+ {
+  "id": "L1-C6",
+  "desc": "详情返回 file + 元信息",
+  "ok": true,
+  "note": "{'file': {'id': '1c27e8b83f59', 'name': 'qa_det.png', 'mime': 'image/png', 'kind': 'image'"
+ },
+ {
+  "id": "L1-C7",
+  "desc": "评级越界不得写进 6/-1",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-C8",
+  "desc": "软删（节点删除）后 restore 能找回",
+  "ok": true,
+  "note": "删前deleted_at=2026-10-24T23:13:16 restore=200 回到列表=True"
+ },
+ {
+  "id": "L1-D1",
+  "desc": "任务列表降序且带 file_id 字段",
+  "ok": true,
+  "note": "[]"
+ },
+ {
+  "id": "L1-D3",
+  "desc": "本地 id 取消 → cancelled",
+  "ok": true,
+  "note": "{\"ok\":true,\"status\":\"cancelled\",\"id\":\"t_cancel1\"} status=cancelled"
+ },
+ {
+  "id": "L1-D4",
+  "desc": "hub id 取消也生效",
+  "ok": true,
+  "note": "{\"ok\":true,\"status\":\"cancelled\",\"id\":\"t_cancel2\"} status=cancelled"
+ },
+ {
+  "id": "L1-D5",
+  "desc": "重复取消 → already（不谎报）",
+  "ok": true,
+  "note": "{'ok': True, 'already': True, 'status': 'cancelled'}"
+ },
+ {
+  "id": "L1-D6",
+  "desc": "取消已 done 不改成 cancelled",
+  "ok": true,
+  "note": "{'ok': True, 'already': True, 'status': 'done'}"
+ },
+ {
+  "id": "L1-D7",
+  "desc": "取消不存在 404",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-D8",
+  "desc": "模型列表 ≥4 个",
+  "ok": true,
+  "note": "4 个: ['seedance_v2.0', 'seedance_v2.5', 'seedance_v2.0_std', 'seedance_v2.0_mini']"
+ },
+ {
+  "id": "L1-E1",
+  "desc": "设置含 hub/deepseek/video",
+  "ok": true,
+  "note": "['hub', 'deepseek', 'video']"
+ },
+ {
+  "id": "L1-E2",
+  "desc": "PUT settings 是 merge 不是覆盖",
+  "ok": true,
+  "note": "{'auto_confirm_params': True, 'qa_marker': 1}"
+ },
+ {
+  "id": "L1-E3",
+  "desc": "写未知 key 不让 settings 崩",
+  "ok": true,
+  "note": "PUT=200 GET=200 回显未知key=False"
+ },
+ {
+  "id": "L1-E4",
+  "desc": "日志历史 ≤300 且按画布过滤",
+  "ok": true,
+  "note": "1 条"
+ },
+ {
+  "id": "L1-E6",
+  "desc": "风格库 200 且有内容或 stale",
+  "ok": true,
+  "note": "HTTP 200 条数=307 stale=None"
+ },
+ {
+  "id": "L1-F1",
+  "desc": "新增外接模型",
+  "ok": true,
+  "note": "{'ok': True, 'model': {'id': '726d885ada44', 'name': '_QA测试模型', 'kind': 'chat', "
+ },
+ {
+  "id": "L1-F2",
+  "desc": "列表不返回明文 api_key",
+  "ok": true,
+  "note": "未出现明文"
+ },
+ {
+  "id": "L1-F3",
+  "desc": "空 api_key 不覆盖原值",
+  "ok": true,
+  "note": "HTTP 200 has_key=True"
+ },
+ {
+  "id": "L1-F4",
+  "desc": "未知模型 id 404",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "L1-F10",
+  "desc": "参数缺失 → 422/400 而不是 500",
+  "ok": true,
+  "note": "HTTP 400"
+ },
+ {
+  "id": "L1-F8",
+  "desc": "协议插件列表可读",
+  "ok": true,
+  "note": "HTTP 200 {\"plugins\":[{\"id\":\"agnes-image\",\"name\":\"Agnes Image\",\"capabi"
+ },
+ {
+  "id": "L1-G1",
+  "desc": "hub state 四段齐",
+  "ok": true,
+  "note": "['accounts', 'tasks', 'qr', 'ffmpeg']"
+ },
+ {
+  "id": "L1-G2",
+  "desc": "hub 任务查不存在不 500",
+  "ok": true,
+  "note": "HTTP 200"
+ },
+ {
+  "id": "L1-G6",
+  "desc": "解除冷却 /api/hub/accounts/{id}/reset 可用",
+  "ok": true,
+  "note": "HTTP 200 {\"ok\":true,\"status\":\"active\"}"
+ },
+ {
+  "id": "L1-G7",
+  "desc": "confirm_params 假 id 返回 ok:false 不 500",
+  "ok": true,
+  "note": "HTTP 200 {'ok': False, 'error': '任务不存在（可能已随服务重启失效）'}"
+ }
+]

@@ -1,0 +1,10 @@
+[
+  ["open", "http://127.0.0.1:8100/?r=12#/c/f720182c46bf"],
+  ["wait", "3500"],
+  ["screenshot", "E:/EliaTV-Infinite-Canvas/tests/shot-editor.png"],
+  ["eval", "JSON.stringify({before:document.querySelectorAll('.canvas-node').length, edges:document.querySelectorAll('.react-flow__edge').length})"],
+  ["eval", "(function(){var del=[].slice.call(document.querySelectorAll('.node-header .node-toolbar-btn.danger'))[2];if(!del)return 'NO_DEL';del.click();return 'deleted-video-node'})()"],
+  ["wait", "2500"],
+  ["eval", "JSON.stringify({after:document.querySelectorAll('.canvas-node').length, edges:document.querySelectorAll('.react-flow__edge').length, headers:[].slice.call(document.querySelectorAll('.node-header')).map(function(h){return h.textContent.trim().slice(0,10)})})"],
+  ["eval", "(function(){return fetch('/api/canvases/f720182c46bf/graph').then(function(r){return r.json()}).then(function(g){return JSON.stringify({dbNodes:g.nodes.length, dbEdges:g.edges.length})})})()"]
+]

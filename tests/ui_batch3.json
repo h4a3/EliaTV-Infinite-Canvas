@@ -1,0 +1,11 @@
+[
+  ["open", "http://127.0.0.1:8100/#/c/d60cd6ae9c2a"],
+  ["wait", "3000"],
+  ["eval", "(function(){var n=document.querySelectorAll('.canvas-node')[0];if(!n) return 'NO_NODE';n.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));return 'dblclicked'})()"],
+  ["wait", "800"],
+  ["eval", "(function(){var ta=document.querySelector('.canvas-node textarea');if(!ta) return 'NO_TEXTAREA';var s=Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value').set;s.call(ta,'雨夜，少年在霓虹街头奔跑，镜头低角度跟拍——UI 持久化测试');ta.dispatchEvent(new Event('input',{bubbles:true}));return 'filled:'+ta.value.length})()"],
+  ["wait", "600"],
+  ["eval", "(function(){var ta=document.querySelector('.canvas-node textarea');if(ta){ta.dispatchEvent(new MouseEvent('blur',{bubbles:true}));ta.blur()}return 'blurred'})()"],
+  ["wait", "2500"],
+  ["eval", "JSON.stringify({inDom:[].slice.call(document.querySelectorAll('.canvas-node')).map(function(n){return (n.textContent||'').slice(0,60)})})"]
+]

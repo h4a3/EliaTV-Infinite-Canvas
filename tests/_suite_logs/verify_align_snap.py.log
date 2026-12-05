@@ -1,0 +1,13 @@
+测试画布: f88688e31b05
+用例0 左下角无网格吸附按钮: ✗ 还在
+用例1 视频节点底部模型小字: ✓ 已删除
+用例2 Ctrl 多选 4/4 个 → 对齐工具条没出现 ✗
+Traceback (most recent call last):
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_align_snap.py", line 375, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_align_snap.py", line 310, in main
+    click_title(pg, title)
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_align_snap.py", line 155, in click_title
+    raise AssertionError(f"找不到可见按钮: {title}")
+AssertionError: 找不到可见按钮: 左对齐

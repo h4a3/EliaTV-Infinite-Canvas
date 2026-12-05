@@ -1,0 +1,8 @@
+[
+  ["open", "http://127.0.0.1:8100/#/c/d60cd6ae9c2a"],
+  ["wait", "3000"],
+  ["eval", "JSON.stringify({hash:location.hash, before:document.querySelectorAll('.canvas-node').length, btns:[].slice.call(document.querySelectorAll('button')).map(function(b){return (b.title||'').slice(0,12)}).filter(Boolean).length})"],
+  ["eval", "(function(){var t=['文本节点','图片节点','视频节点','音频节点'];var out=[];t.forEach(function(label){var b=[].slice.call(document.querySelectorAll('button')).find(function(b){return (b.title||'').indexOf(label)>=0});if(b){b.click();out.push(label+':ok')}else{out.push(label+':MISS')}});return out.join(',')})()"],
+  ["wait", "2500"],
+  ["eval", "JSON.stringify({nodes:document.querySelectorAll('.canvas-node').length, headers:[].slice.call(document.querySelectorAll('.node-header')).map(function(h){return h.textContent.trim().slice(0,16)})})"]
+]

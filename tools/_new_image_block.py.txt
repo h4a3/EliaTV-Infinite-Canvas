@@ -1,0 +1,141 @@
+    # ── 账号调度：按可用账号顺序逐个尝试；限流/风控直接换下一个账号 ──
+    # 旧逻辑是「取第一个账号 + 原账号重试 3 次 + 降级重试 2 次」，一次点击最多
+    # 产生 5 次豆包请求，遇限流还继续重试只会越试越封。现在改为：
+    #   限流/风控 → 上报账号池并换号；瞬时故障 → 原账号短重试一次。
+    avail = [
+        a for a in pool.snapshot() if a.get("logged_in") and a.get("available")
+    ]
+    if not avail:
+        raise HTTPException(400, "没有可用且已登录的豆包账号，请先扫码登录")
+
+    uploads: List[UploadFile] = [
+        u for u in (ref_images or []) if u and getattr(u, "filename", None)
+    ]
+    if ref_image is not None and getattr(ref_image, "filename", None):
+        uploads.append(ref_image)
+
+    def _is_rate_limited(msg: str) -> bool:
+        """限流：应当换账号，而不是原账号重试（越重试越封）。"""
+        return any(k in msg for k in ("访问频繁", "710022002", "频繁"))
+
+    def _is_captcha(msg: str) -> bool:
+        """平台风控 / 验证码：该账号立即隔离。"""
+        return any(k in msg for k in ("710022004", "验证码", "captcha", "Captcha"))
+
+    def _is_transient(msg: str) -> bool:
+        """瞬时故障（服务端错误 / 超时）：值得原账号再试一次。"""
+        return any(
+            k in msg
+            for k in ("系统错误", "710020702", "system error",
+                      "超时", "timeout", "Timeout", "502", "503", "504")
+        )
+
+    async def _attempt(acc_id: str):
+        """用指定账号跑一次生图（含参考图上传），返回 (结果, 参考图 key 列表)。"""
+        async with DoubaoChatClient.from_session(
+            session_file=str(session_file(acc_id)), timeout_seconds=180
+        ) as client:
+            ref_keys: Optional[List[str]] = None
+            if uploads:
+                got: List[str] = []
+                for u in uploads[:MAX_IMAGE_ATTACHMENTS]:
+                    data = await u.read()
+                    meta = await client.upload_image(
+                        image_bytes=data, filename=u.filename or "ref.png"
+                    )
+                    k = meta.get("uri") or None
+                    if k:
+                        got.append(k)
+                ref_keys = got or None
+                log_hub.step(
+                    f"生图参考图已上传 {len(got)}/{len(uploads)} 张，可用 key={len(got)}",
+                    account_id=acc_id,
+                )
+            res = await client.generate_image(
+                prompt=prompt, ratio=ratio, model=model, ref_image_key=ref_keys
+            )
+            return res, ref_keys
+
+    result = None
+    ref_keys: Optional[List[str]] = None
+    last_exc: Optional[Exception] = None
+    used_acc = ""
+    tried: List[str] = []
+
+    for acc in avail:
+        aid = acc["id"]
+        delay = pool.recommended_delay(aid)      # 距该账号上次使用的节流等待
+        if delay > 0:
+            await asyncio.sleep(min(delay, 20))
+        try:
+            result, ref_keys = await _attempt(aid)
+            used_acc = aid
+            pool.report_success(aid, cost=1)     # 旧代码从不调用 → 统计一直停在 9-05
+            break
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            tried.append(aid)
+            msg = str(exc)
+            if _is_captcha(msg):
+                pool.report_captcha(aid)
+                log_hub.warn(f"账号 {aid} 触发风控，换下一个账号", account_id=aid)
+                continue
+            if _is_rate_limited(msg):
+                pool.report_failure(aid, reason="限流")
+                log_hub.warn(f"账号 {aid} 被限流，换下一个账号", account_id=aid)
+                continue
+            if _is_transient(msg):
+                pool.report_failure(aid, reason="瞬时错误")
+                log_hub.warn(f"账号 {aid} 瞬时错误，原账号重试一次", account_id=aid)
+                await asyncio.sleep(4)
+                try:
+                    result, ref_keys = await _attempt(aid)
+                    used_acc = aid
+                    pool.report_success(aid, cost=1)
+                    break
+                except Exception as exc2:  # noqa: BLE001
+                    last_exc = exc2
+                    continue
+            # 内容审核等不可重试错误：直接抛给前端，不再浪费请求
+            log_hub.error(f"豆包生图失败（不可重试）: {exc}", account_id=aid)
+            raise HTTPException(500, f"豆包生图失败: {exc}")
+
+    if result is None:
+        detail = str(last_exc) if last_exc is not None else "无可用账号"
+        log_hub.error(f"所有账号均失败（已试 {tried}）: {detail[:200]}")
+        raise HTTPException(
+            500, f"豆包生图失败（已试 {len(tried)} 个账号）: {detail[:200]}"
+        )
+
+    # 9-20 版上游移除了 ImageGenerationResult.conversation_id，
+    # 没有 thread 链接就拿不到 image_ori_raw（无水印原图）。
+    # 新版 GeneratedImage 只提供 key/thumb_url/ori_url/raw_url，
+    # 且上游注释说明水印由 CDN 模板强制、无法绕过。
+    thread_url = ""
+    conv = getattr(result, "conversation_id", "")
+    if conv:
+        thread_url = f"https://www.doubao.com/thread/{conv}"
+    no_mark_url = (
+        await _fetch_image_ori_raw_by_thread(thread_url, used_acc)
+        if thread_url else ""
+    )
+
+    if not result.images:
+        raise HTTPException(502, "豆包未返回图片")
+    img = result.images[0]
+    log_hub.ok(f"豆包生图完成（账号 {used_acc}）", account_id=used_acc)
+    picked = (
+        no_mark_url
+        or getattr(img, "ori_raw_url", "")
+        or img.ori_url
+        or img.raw_url
+        or img.thumb_url
+    )
+    return {
+        "image_url": picked,
+        "width": img.width,
+        "height": img.height,
+        "key": img.key,
+        "used_ref": bool(ref_keys),
+        "ref_count": len(ref_keys or []),
+    }

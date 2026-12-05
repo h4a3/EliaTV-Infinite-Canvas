@@ -1,0 +1,9 @@
+[
+  ["open", "http://127.0.0.1:8100/"],
+  ["wait", "2500"],
+  ["eval", "(function(){var inp=[].slice.call(document.querySelectorAll('input')).find(function(i){return (i.placeholder||'').indexOf('新画布名称')>=0});var s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;s.call(inp,'连线测试B');inp.dispatchEvent(new Event('input',{bubbles:true}));var b=[].slice.call(document.querySelectorAll('button')).find(function(b){return b.textContent.indexOf('新建画布')>=0});b.click();return 'created'})()"],
+  ["wait", "2500"],
+  ["eval", "(function(){['图片节点','文本节点','视频节点'].forEach(function(l){var b=[].slice.call(document.querySelectorAll('button')).find(function(b){return (b.title||'').indexOf(l)>=0});b.click()});return 'added3'})()"],
+  ["wait", "2500"],
+  ["eval", "JSON.stringify({hash:location.hash, order:[].slice.call(document.querySelectorAll('.canvas-node')).map(function(n){return n.querySelector('.node-header').textContent.trim().slice(0,10)}), src:[].slice.call(document.querySelectorAll('.react-flow__handle-right')).map(function(h){var r=h.getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}}), tgt:[].slice.call(document.querySelectorAll('.react-flow__handle-left')).map(function(h){var r=h.getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})})"]
+]

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_auto_layout.py", line 264, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_auto_layout.py", line 138, in main
+    arrange(pg)
+  File "E:\EliaTV-Infinite-Canvas\tests\verify_auto_layout.py", line 98, in arrange
+    assert b, "找不到「整理画布」按钮"
+           ^
+AssertionError: 找不到「整理画布」按钮
