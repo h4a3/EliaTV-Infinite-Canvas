@@ -25,7 +25,23 @@
 | **桌面端打包** | 内置 Electron 配置，`npm run dist` 出单文件 exe，双击即用 |
 | **DeepSeek 侧边栏** | 画布右侧对话面板，边聊边生成（可选，不装也能用） |
 
-![界面预览](assets/logo/preview.png)
+## 界面预览
+
+**主界面** —— 多画布管理，每个画布记录节点数与更新时间
+
+![主界面](docs/screenshots/01-home.webp)
+
+**画布编辑器** —— 节点式工作流，文本/图片/视频混排，拖线串联
+
+![画布编辑器](docs/screenshots/02-canvas.webp)
+
+**风格库** —— 按分类检索风格，一键套用到生图提示词
+
+![风格库](docs/screenshots/03-style-library.webp)
+
+**参考图鉴** —— 288 组姿态 × 5 视角、1400+ 套服装，点卡片直接插入画布
+
+![参考图鉴](docs/screenshots/04-pose-atlas.webp)
 
 ## 适合什么人
 
